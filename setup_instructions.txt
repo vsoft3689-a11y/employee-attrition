@@ -1,0 +1,29 @@
+QUICK SETUP INSTRUCTIONS
+========================
+
+1. Install dependencies:
+   pip install -r requirements.txt
+
+2. Train the ML model:
+   python train_model.py
+   
+   This will create the model files in the models/ directory.
+
+3. Run database migrations:
+   python manage.py makemigrations
+   python manage.py migrate
+
+4. (Optional) Create admin user:
+   python manage.py createsuperuser
+
+5. Start the development server:
+   python manage.py runserver
+
+6. Open your browser:
+   http://127.0.0.1:8000/
+
+TROUBLESHOOTING:
+- If you see "Model file not found", make sure you ran step 2 first.
+- If you see database errors, make sure you ran step 3.
+- Make sure you're in the project root directory when running commands.
+

@@ -1,0 +1,84 @@
+{% extends 'prediction/base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card result-card">
+                <div class="card-body">
+                    <h2 class="mb-4">
+                        <i class="bi bi-clipboard-check"></i> Prediction Result
+                    </h2>
+                    
+                    {% if prediction == 'Yes' %}
+                        <div class="result-icon text-danger">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                        </div>
+                        <div class="result-badge bg-danger text-white">
+                            Employee Likely to Leave
+                        </div>
+                    {% else %}
+                        <div class="result-icon text-success">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <div class="result-badge bg-success text-white">
+                            Employee Likely to Stay
+                        </div>
+                    {% endif %}
+                    
+                    <div class="probability-circle {% if prediction == 'Yes' %}bg-danger{% else %}bg-success{% endif %}">
+                        {{ probability_percent }}%
+                    </div>
+                    <p class="text-muted mb-4">
+                        Probability of Attrition: <strong>{{ probability_percent }}%</strong>
+                    </p>
+                    
+                    {% if recommendations %}
+                        <div class="recommendations">
+                            <h5 class="mb-3">
+                                <i class="bi bi-lightbulb"></i> Recommendations
+                            </h5>
+                            <ul>
+                                {% for recommendation in recommendations %}
+                                    <li>{{ recommendation }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="mt-4">
+                        <a href="{% url 'predict' %}" class="btn btn-primary me-2">
+                            <i class="bi bi-person-plus"></i> Predict Another Employee
+                        </a>
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-house"></i> Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> Employee Summary</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Age:</strong> {{ form_data.age }}</p>
+                            <p><strong>Department:</strong> {{ form_data.department }}</p>
+                            <p><strong>Job Role:</strong> {{ form_data.job_role }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Years at Company:</strong> {{ form_data.years_at_company }}</p>
+                            <p><strong>Monthly Income:</strong> ₹{{ form_data.monthly_income|floatformat:0 }}</p>
+                            <p><strong>Job Satisfaction:</strong> {{ form_data.job_satisfaction }}/4</p>
+                            <p><strong>Work-Life Balance:</strong> {{ form_data.work_life_balance }}/4</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

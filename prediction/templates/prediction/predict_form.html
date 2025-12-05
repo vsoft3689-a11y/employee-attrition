@@ -1,0 +1,175 @@
+{% extends 'prediction/base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0"><i class="bi bi-person-fill"></i> Employee Information Form</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" id="employeeForm">
+                        {% csrf_token %}
+                        
+                        <h5 class="section-title">Personal Information</h5>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="{{ form.age.id_for_label }}" class="form-label">
+                                    {{ form.age.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.age }}
+                                {% if form.age.errors %}
+                                    <div class="text-danger small">{{ form.age.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.gender.id_for_label }}" class="form-label">
+                                    {{ form.gender.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.gender }}
+                            </div>
+                        </div>
+                        
+                        <h5 class="section-title mt-4">Job Information</h5>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="{{ form.department.id_for_label }}" class="form-label">
+                                    {{ form.department.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.department }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.job_role.id_for_label }}" class="form-label">
+                                    {{ form.job_role.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.job_role }}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label for="{{ form.years_at_company.id_for_label }}" class="form-label">
+                                    {{ form.years_at_company.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.years_at_company }}
+                            </div>
+                            <div class="col-md-4">
+                                <label for="{{ form.years_in_current_role.id_for_label }}" class="form-label">
+                                    {{ form.years_in_current_role.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.years_in_current_role }}
+                            </div>
+                            <div class="col-md-4">
+                                <label for="{{ form.total_working_years.id_for_label }}" class="form-label">
+                                    {{ form.total_working_years.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.total_working_years }}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="{{ form.monthly_income.id_for_label }}" class="form-label">
+                                    {{ form.monthly_income.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.monthly_income }}
+                            </div>
+                        </div>
+                        
+                        <h5 class="section-title mt-4">Satisfaction & Work-Life</h5>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="{{ form.education_level.id_for_label }}" class="form-label">
+                                    {{ form.education_level.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.education_level }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.job_satisfaction.id_for_label }}" class="form-label">
+                                    {{ form.job_satisfaction.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.job_satisfaction }}
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="{{ form.environment_satisfaction.id_for_label }}" class="form-label">
+                                    {{ form.environment_satisfaction.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.environment_satisfaction }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.work_life_balance.id_for_label }}" class="form-label">
+                                    {{ form.work_life_balance.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.work_life_balance }}
+                            </div>
+                        </div>
+                        
+                        <h5 class="section-title mt-4">Additional Information</h5>
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label for="{{ form.business_travel.id_for_label }}" class="form-label">
+                                    {{ form.business_travel.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.business_travel }}
+                            </div>
+                            <div class="col-md-4">
+                                <label for="{{ form.distance_from_home.id_for_label }}" class="form-label">
+                                    {{ form.distance_from_home.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.distance_from_home }}
+                            </div>
+                            <div class="col-md-4">
+                                <label for="{{ form.over_time.id_for_label }}" class="form-label">
+                                    {{ form.over_time.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.over_time }}
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-calculator"></i> Predict Attrition
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> About Attrition</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        <strong>Employee Attrition</strong> refers to the departure of employees from an organization 
+                        through resignation, retirement, or termination.
+                    </p>
+                    <p class="card-text">
+                        This system uses machine learning to predict the likelihood of an employee leaving based on 
+                        various factors such as:
+                    </p>
+                    <ul>
+                        <li>Job satisfaction levels</li>
+                        <li>Work-life balance</li>
+                        <li>Compensation</li>
+                        <li>Career growth opportunities</li>
+                        <li>Work environment</li>
+                    </ul>
+                    <p class="card-text">
+                        <small class="text-muted">
+                            Early identification of at-risk employees allows HR to take proactive retention measures.
+                        </small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
